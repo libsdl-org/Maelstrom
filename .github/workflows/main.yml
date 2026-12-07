@@ -19,8 +19,7 @@ jobs:
         - { name: Windows (MSVC),    os: windows-latest, shell: sh,  msvc: 1, artifact: 'Maelstrom-windows',
             cmake: '-GNinja -DCMAKE_POLICY_DEFAULT_CMP0141=NEW -DCMAKE_MSVC_DEBUG_INFORMATION_FORMAT=ProgramDatabase -DCMAKE_EXE_LINKER_FLAGS=-DEBUG -DCMAKE_SHARED_LINKER_FLAGS=-DEBUG' }
         - { name: Linux,             os: ubuntu-latest,  shell: sh,  linux: 1, container: 'registry.gitlab.steamos.cloud/steamrt/steamrt4/sdk', cmake: '-GNinja -DUSE_VENDORED_SDL=OFF', artifact: 'Maelstrom-linux' }
-        - { name: macOS,             os: macos-latest,   shell: sh,  artifact: 'Maelstrom-macos',
-            cmake: '-DCMAKE_OSX_ARCHITECTURES="x86_64;arm64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0' }
+        - { name: macOS,             os: macos-latest,   shell: sh,  xcode: 1, artifact: 'Maelstrom-macos' }
 
     steps:
     - uses: actions/checkout@v6
@@ -36,6 +35,7 @@ jobs:
         sudo apt-get update -y
         sudo apt-get install -y libsdl3-dev
     - name: Configure (CMake)
+      if: ${{ !matrix.platform.xcode }}
       run: |
         export CMAKE_CONFIGURATION_TYPES=Release
         cmake -B build \
@@ -46,9 +46,10 @@ jobs:
           ${{ matrix.platform.cmake }}
     - name: Build (CMake)
       id: build
+      if: ${{ !matrix.platform.xcode }}
       run: cmake --build build/ --config Release --parallel --verbose
     - name: Install (CMake)
-      if: ${{ always() && steps.build.outcome == 'success' }}
+      if: ${{ always() && steps.build.outcome == 'success' && !matrix.platform.xcode }}
       run: |
         set -eu
         rm -fr DESTDIR-cmake
@@ -56,9 +57,18 @@ jobs:
         echo "Maelstrom=$(pwd)/prefix_cmake" >> $GITHUB_ENV
         ( cd prefix_cmake; find . ) | LC_ALL=C sort -u
     - name: Package (CPack)
-      if: ${{ always() && steps.build.outcome == 'success' }}
+      if: ${{ always() && steps.build.outcome == 'success' && !matrix.platform.xcode }}
       run: |
         cmake --build build/ --target package
+    - name: Build (xcode)
+      if: ${{ matrix.platform.xcode }}
+      run: |
+        xcodebuild -project Xcode/Maelstrom.xcodeproj -target Maelstrom -configuration Release -sdk macosx \
+          ONLY_ACTIVE_ARCH=NO SYMROOT="$PWD/build/xcode" \
+          CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= \
+          clean build
+        mkdir -p build/dist
+        ditto -c -k --sequesterRsrc --keepParent build/xcode/Release/Maelstrom.app build/dist/Maelstrom.app.zip
     - name: Upload artifacts
       uses: actions/upload-artifact@v6
       with:
