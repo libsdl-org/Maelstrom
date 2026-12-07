@@ -1,0 +1,16 @@
+//
+//  config.xcconfig
+//
+
+// Configuration settings file format documentation can be found at:
+// https://help.apple.com/xcode/#/dev745c5c974
+
+// Defaults, which build.xcconfig may override
+ENABLE_APP_SANDBOX = YES
+
+// Include any optional config for this build
+#include? "build.xcconfig"
+
+GCC_PREPROCESSOR_DEFINITIONS = $(inherited) $(MAELSTROM_PREPROCESSOR_DEFINITIONS)
+HEADER_SEARCH_PATHS = $(inherited) $(MAELSTROM_HEADER_SEARCH_PATHS)
+OTHER_LDFLAGS = $(inherited) $(MAELSTROM_LDFLAGS)
