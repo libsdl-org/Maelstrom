@@ -288,6 +288,7 @@
 		F3B28F792F76DADC007DABD6 /* Maelstrom-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "Maelstrom-Info.plist"; sourceTree = "<group>"; };
 		F3CC41402F60E6A10033BDFA /* steam.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = steam.h; sourceTree = "<group>"; };
 		F3CC41412F60E6A10033BDFA /* steam.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = steam.cpp; sourceTree = "<group>"; };
+		F3E1A0012FC0000000C0FFEE /* config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = config.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -309,6 +310,7 @@
 				F30F70CA2FA5DC9A00E38CAD /* COPYING */,
 				F30F70CB2FA5DC9A00E38CAD /* README.md */,
 				F3B28F792F76DADC007DABD6 /* Maelstrom-Info.plist */,
+				F3E1A0012FC0000000C0FFEE /* config.xcconfig */,
 				AA9284C72EDB8CEE0005200A /* SDL.xcodeproj */,
 				AA9285942EDB9A3D0005200A /* SDL_net.xcodeproj */,
 				AA929E862EDBA3B80005200A /* Data */,
@@ -574,6 +576,7 @@
 				AA9284AF2EDB8BB30005200A /* Sources */,
 				AA9284B02EDB8BB30005200A /* Frameworks */,
 				AA92857A2EDB8EA00005200A /* Embed Frameworks */,
+				F3E1A0022FC0000000C0FFEE /* Embed Libraries */,
 				AA929E702EDBA0880005200A /* Resources */,
 				F3703E532F66A94F005F0779 /* Run Script */,
 			);
@@ -688,6 +691,25 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "set -ex\n\nPRODUCT_NAME=Maelstrom\n\nmkdir -p build/dmg-tmp\ncp -a ${BUILD_DIR}/${CONFIGURATION}/*.app build/dmg-tmp/\n\n# remove the .DS_Store files if any (we may want to provide one in the future for fancy .dmgs)\nrm -rf build/dmg-tmp/.DS_Store\n\n# create the dmg\nhdiutil create -ov -fs HFS+ -volname $PRODUCT_NAME -srcfolder build/dmg-tmp build/$PRODUCT_NAME.dmg\n\n# clean up\nrm -rf build/dmg-tmp\n";
+		};
+		F3E1A0022FC0000000C0FFEE /* Embed Libraries */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Embed Libraries";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Copy an optional library next to the executable, see pkg-support/build.xcconfig\nset -e\nif [ -n \"$MAELSTROM_EMBED_LIBRARY\" ]; then\n    dest=\"$TARGET_BUILD_DIR/$EXECUTABLE_FOLDER_PATH/$(basename \"$MAELSTROM_EMBED_LIBRARY\")\"\n    cp -f \"$MAELSTROM_EMBED_LIBRARY\" \"$dest\"\n    if [ \"$CODE_SIGNING_ALLOWED\" = \"YES\" ]; then\n        codesign --force --sign \"${EXPANDED_CODE_SIGN_IDENTITY:--}\" \"$dest\"\n    fi\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -912,6 +934,7 @@
 		};
 		AA9284BF2EDB8BB40005200A /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F3E1A0012FC0000000C0FFEE /* config.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=appletv*]" = "Brand Assets";
@@ -921,7 +944,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 27;
 				DEVELOPMENT_TEAM = EH385AYQ6F;
-				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
@@ -937,7 +959,10 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
-				HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/../external/physfs/src";
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/../external/physfs/src",
+				);
 				INFOPLIST_FILE = "Maelstrom-Info.plist";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.arcade-games";
@@ -969,6 +994,7 @@
 		};
 		AA9284C02EDB8BB40005200A /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F3E1A0012FC0000000C0FFEE /* config.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=appletv*]" = "Brand Assets";
@@ -978,7 +1004,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 27;
 				DEVELOPMENT_TEAM = EH385AYQ6F;
-				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
@@ -994,7 +1019,10 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
-				HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/../external/physfs/src";
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/../external/physfs/src",
+				);
 				INFOPLIST_FILE = "Maelstrom-Info.plist";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.arcade-games";

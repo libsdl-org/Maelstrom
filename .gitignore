@@ -2,3 +2,6 @@
 .DS_Store
 xcuserdata
 *.xcworkspace
+
+# Optional Xcode build configuration, see Xcode/pkg-support/build.xcconfig
+Xcode/build.xcconfig

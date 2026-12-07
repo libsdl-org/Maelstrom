@@ -63,6 +63,7 @@ jobs:
     - name: Build (xcode)
       if: ${{ matrix.platform.xcode }}
       run: |
+        cp Xcode/pkg-support/build.xcconfig Xcode/build.xcconfig
         xcodebuild -project Xcode/Maelstrom.xcodeproj -target Maelstrom -configuration Release -sdk macosx \
           ONLY_ACTIVE_ARCH=NO SYMROOT="$PWD/build/xcode" \
           CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= \
