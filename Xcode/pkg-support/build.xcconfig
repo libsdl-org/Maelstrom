@@ -1,0 +1,25 @@
+//
+//  build.xcconfig
+//
+//  Build configuration for the macOS Steam build.
+//  Copy this to Xcode/build.xcconfig to enable it.
+//
+
+// Configuration settings file format documentation can be found at:
+// https://help.apple.com/xcode/#/dev745c5c974
+
+MAELSTROM_STEAMWORKS_SDK = $(PROJECT_DIR)/../external/SteamworksSDK
+
+MAELSTROM_PREPROCESSOR_DEFINITIONS = ENABLE_STEAM
+MAELSTROM_HEADER_SEARCH_PATHS = $(MAELSTROM_STEAMWORKS_SDK)/public
+MAELSTROM_LDFLAGS = -L$(MAELSTROM_STEAMWORKS_SDK)/redistributable_bin/osx -lsteam_api
+
+// libsteam_api.dylib has an install name of @loader_path/libsteam_api.dylib,
+// so it's copied next to the executable by the "Embed Libraries" build phase
+MAELSTROM_EMBED_LIBRARY = $(MAELSTROM_STEAMWORKS_SDK)/redistributable_bin/osx/libsteam_api.dylib
+
+// The Steam API can't reach the Steam client from inside the app sandbox,
+// and the Steam overlay is injected with DYLD_INSERT_LIBRARIES
+ENABLE_APP_SANDBOX = NO
+RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = YES
+RUNTIME_EXCEPTION_DISABLE_LIBRARY_VALIDATION = YES
