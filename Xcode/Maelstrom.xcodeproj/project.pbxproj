@@ -115,6 +115,20 @@
 			remoteGlobalIDString = AA9284B22EDB8BB30005200A;
 			remoteInfo = Maelstrom;
 		};
+		F3E1A0032FC0000000C0FFEE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA9284C72EDB8CEE0005200A /* SDL.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = BECDF5FE0761BA81005FE872;
+			remoteInfo = SDL3;
+		};
+		F3E1A0052FC0000000C0FFEE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA9285942EDB9A3D0005200A /* SDL_net.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = BE1FA71807AF4C44004B6283;
+			remoteInfo = SDL3_net;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -583,6 +597,8 @@
 			buildRules = (
 			);
 			dependencies = (
+				F3E1A0042FC0000000C0FFEE /* PBXTargetDependency */,
+				F3E1A0062FC0000000C0FFEE /* PBXTargetDependency */,
 			);
 			name = Maelstrom;
 			packageProductDependencies = (
@@ -799,6 +815,16 @@
 			isa = PBXTargetDependency;
 			target = AA9284B22EDB8BB30005200A /* Maelstrom */;
 			targetProxy = F3AA2A3F2FA507E7007EA67E /* PBXContainerItemProxy */;
+		};
+		F3E1A0042FC0000000C0FFEE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = SDL3;
+			targetProxy = F3E1A0032FC0000000C0FFEE /* PBXContainerItemProxy */;
+		};
+		F3E1A0062FC0000000C0FFEE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = SDL3_net;
+			targetProxy = F3E1A0052FC0000000C0FFEE /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
